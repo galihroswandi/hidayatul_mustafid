@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter);
+  --font-arabic: var(--font-amiri);
+
+  --color-brand-bg: #0F0F0F;
+  --color-kitab-card: #F4F0E6;
+  --color-brand-brown-primary: #4B2E05;
+  --color-brand-brown-secondary: #6B4423;
+  --color-brand-gold: #C9A86A;
+  --color-brand-border: #D8C7A3;
+  --color-brand-text-primary: #3A2A14;
+  --color-brand-text-muted: #8B7355;
+  --color-brand-success: #7A9B6A;
+  --color-brand-danger: #A35D5D;
+
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --spacing-safe-top: env(safe-area-inset-top, 0px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Lined paper texture styling for notebook */
+.lined-paper {
+  background-color: #F4F0E6;
+  background-image: linear-gradient(to bottom, transparent 95%, #D8C7A3 95%);
+  background-size: 100% 2rem;
+  line-height: 2rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #4B2E05;
+  border-radius: 2px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #090909;
+  font-family: var(--font-inter), sans-serif;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #4B2E05 #0F0F0F;
+}
+
+/* Touch-friendly tap targets */
+@media (pointer: coarse) {
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe area padding utility */
+.pb-safe {
+  padding-bottom: calc(7rem + var(--spacing-safe-bottom));
+}
+
+.pt-safe {
+  padding-top: var(--spacing-safe-top);
 }
